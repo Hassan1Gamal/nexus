@@ -1,0 +1,18 @@
+{
+  "name": "Nexus — Fleet Command",
+  "short_name": "Nexus",
+  "description": "Local LAN Spatial Fleet Command & Zero-Lag Remote Control",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0C",
+  "theme_color": "#0A0A0C",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/nexus-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

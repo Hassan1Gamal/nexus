@@ -1,0 +1,38 @@
+services:
+  hbbs:
+    container_name: hbbs
+    image: rustdesk/rustdesk-server:latest
+    command: hbbs -r ${SERVER_IP:-YOUR_SERVER_IP}:21117
+    volumes:
+      - /DATA/AppData/rustdesk/data:/root
+    ports:
+      - "${SERVER_IP:-YOUR_SERVER_IP}:21115:21115"
+      - "${SERVER_IP:-YOUR_SERVER_IP}:21116:21116"
+      - "${SERVER_IP:-YOUR_SERVER_IP}:21116:21116/udp"
+      - "${SERVER_IP:-YOUR_SERVER_IP}:21118:21118"
+    mem_limit: 96m
+    cpus: '0.25'
+    depends_on:
+      - hbbr
+    restart: unless-stopped
+    networks:
+      - rustdesk-net
+
+  hbbr:
+    container_name: hbbr
+    image: rustdesk/rustdesk-server:latest
+    command: hbbr
+    volumes:
+      - /DATA/AppData/rustdesk/data:/root
+    ports:
+      - "${SERVER_IP:-YOUR_SERVER_IP}:21117:21117"
+      - "${SERVER_IP:-YOUR_SERVER_IP}:21119:21119"
+    mem_limit: 96m
+    cpus: '0.25'
+    restart: unless-stopped
+    networks:
+      - rustdesk-net
+
+networks:
+  rustdesk-net:
+    driver: bridge

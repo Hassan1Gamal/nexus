@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian">#0A0A0C</color>
+    <color name="surface">#141418</color>
+    <color name="surface_border">#26262E</color>
+    <color name="blush">#F2B8C6</color>
+    <color name="text_primary">#F4F4F6</color>
+    <color name="text_muted">#9A9AA6</color>
+</resources>

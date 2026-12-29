@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Build outputs
+dist/
+build/
+obj/
+*.tsbuildinfo
+
+# Local secrets & personal fleet data
+shared/devices.json
+shared/photos/
+infra/rustdesk-config.json
+.env
+.env.*
+!.env.example
+
+# Personal one-click deploy scripts (keep generic templates)
+infra/deploy/Setup-*.bat
+infra/deploy/Setup-*.sh
+
+# Binaries, installers & signing keystores
+bin/
+*.exe
+*.apk
+*.idsig
+*.jks
+*.keystore
+desktop/NexusApp/bin/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+desktop/NexusApp/packages/

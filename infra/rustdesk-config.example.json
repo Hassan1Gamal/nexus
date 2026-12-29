@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "rustdeskVersion": "1.5.5",
+  "serverIp": "YOUR_RUSTDESK_SERVER_IP",
+  "tailscaleIp": "YOUR_TAILSCALE_IP",
+  "idServer": "YOUR_RUSTDESK_SERVER_IP:21116",
+  "relayServer": "YOUR_RUSTDESK_SERVER_IP:21117",
+  "publicKey": "YOUR_ED25519_PUBLIC_KEY",
+  "localRustDeskPath": "./bin/rustdesk/rustdesk.exe",
+  "defaultUnattendedPassword": "YOUR_UNATTENDED_PASSWORD",
+  "directLanPort": 21118,
+  "serverDeployment": {
+    "host": "YOUR_RUSTDESK_SERVER_IP",
+    "sshUser": "user",
+    "composeFile": "/data/rustdesk/docker-compose.yml",
+    "dataDir": "/data/rustdesk/data",
+    "publicKeyPath": "/data/rustdesk/data/id_ed25519.pub",
+    "containers": ["hbbs", "hbbr"],
+    "resourceLimits": {
+      "memLimitPerContainer": "96m",
+      "cpusPerContainer": "0.25"
+    },
+    "ports": {
+      "natTestTcp": 21115,
+      "idRegistrationTcp": 21116,
+      "idHeartbeatUdp": 21116,
+      "relayTcp": 21117,
+      "webClientIdTcp": 21118,
+      "webClientRelayTcp": 21119
+    }
+  }
+}
